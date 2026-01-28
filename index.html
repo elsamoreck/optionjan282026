@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become the Man Women Chase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.18) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            background: var(--red);
+            padding: 14px 32px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-badge span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 14px;
+            letter-spacing: 5px;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(40px, 9vw, 90px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-cue .text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--gray-dark);
+        }
+
+        .scroll-cue .line {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--red), transparent);
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Transformation Sections */
+        .transformation {
+            padding: 100px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .transformation-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 320px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .transformation-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .transformation-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .transformation-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .transformation-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .transformation-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .transformation h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .transformation p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .transformation strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .transformation em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Implementation Box */
+        .implementation-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .implementation-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            padding: 18px 26px;
+            background: var(--off-black-2);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .implementation-content {
+            padding: 20px 26px 26px;
+        }
+
+        .implementation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .implementation-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .implementation-item .bullet {
+            width: 24px;
+            height: 24px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .implementation-item p {
+            font-size: 16px;
+            color: var(--off-white);
+            margin: 0;
+            padding-top: 2px;
+        }
+
+        /* Outcome Box */
+        .outcome-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 26px 28px;
+            margin-top: 24px;
+        }
+
+        .outcome-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .outcome-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 90px 0;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 38px;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .cta-content p {
+            font-size: 19px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        .cta-content strong {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .transformation-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+            
+            .cta-content h2 {
+                font-size: 28px;
+            }
+            
+            .cta-content p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-badge">
+            <span>PROVEN TRANSFORMATION</span>
+        </div>
+        <h1>THEY USED TO<br><span class="accent">IGNORE HIM.<br>NOW THEY<br>CHASE HIM.</span></h1>
+        <p class="hero-sub">Three transformations that turned invisible, overlooked men into high-value targets women pursue obsessively. This is what actually worked when everything else failed.</p>
+        <div class="scroll-cue">
+            <span class="text">DISCOVER</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>He tried everything. Read the books. Watched the videos. Practiced the openers. Still got ignored. Still got friendzoned. Still watched women choose other men while he sat invisible in the background. Sound familiar? Most men live this reality—doing all the "right" things but getting zero results. Why? Because surface tactics don't work when the foundation is wrong. You can't technique your way out of low value.</p>
+            <p>These three transformations changed everything for men who were exactly where you are now. Not quick fixes or magic lines—fundamental shifts that rebuilt them from the ground up into men women actually pursue. The kind of men who walk into rooms and immediately get noticed. Who have multiple women competing for their time. Who never chase because they're too busy being chased. This is the blueprint that actually works when you're ready to stop failing and start winning.</p>
+        </section>
+
+        <section class="transformation">
+            <div class="transformation-bg">01</div>
+            <div class="transformation-content">
+                <div class="transformation-header">
+                    <div class="transformation-num"><span>01</span></div>
+                    <span class="transformation-tag">TRANSFORMATION ONE</span>
+                </div>
+                <h2>FROM INVISIBLE TO UNDENIABLE—BUILD A BODY THAT COMMANDS ATTENTION</h2>
+                <p>He was average. Skinny or soft. Invisible in social settings. Women's eyes passed right over him to more physically impressive men. <strong>Then he transformed his body—and everything changed. Not because looks are everything, but because physical presence is the first filter that determines if she even considers you.</strong></p>
+                <p>This isn't vanity. It's reality. Women assess physical fitness instantly and unconsciously. A lean, muscular physique signals discipline, health, genetic quality, and self-respect. <em>When you're in elite physical shape, you bypass initial screening. She notices you first—then you prove you're worth her continued attention.</em></p>
+                <p>Men who made this transformation report the same thing: women who never looked at them before suddenly initiate conversations, hold eye contact longer, and create opportunities to interact. Physical transformation opens doors that were previously locked. Everything else becomes easier when you've handled this foundation.</p>
+                <div class="implementation-box">
+                    <h3>HOW TO MAKE THIS TRANSFORMATION</h3>
+                    <div class="implementation-content">
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Train 4-5 times weekly minimum. Progressive overload on compounds: deadlifts, squats, bench, rows, overhead press.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Get body fat under 12%. Lean physique beats bulky every time. Abs, defined arms, v-taper back visible.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Eat high protein daily: 1g per pound bodyweight minimum. Track calories. Be disciplined about nutrition 6 days weekly.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Commit to 12-month transformation minimum. This isn't quick—elite physiques take consistent effort over time.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Invest in quality fitted clothing that shows your physique. Tailored shirts, well-fitted jeans, clothes that display your work.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Take monthly progress photos. Visual proof of transformation builds unstoppable confidence and motivation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="outcome-box">
+                    <h3>THE TRANSFORMATION RESULT</h3>
+                    <p>Women who never noticed him suddenly approach first, hold eye contact, find excuses to touch his arms, ask about his workout routine. He walks into rooms with instant credibility. Physical presence creates attraction before words are spoken. This foundation makes everything else—confidence, conversation, escalation—exponentially easier because she's already interested.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="transformation">
+            <div class="transformation-bg">02</div>
+            <div class="transformation-content">
+                <div class="transformation-header">
+                    <div class="transformation-num"><span>02</span></div>
+                    <span class="transformation-tag">TRANSFORMATION TWO</span>
+                </div>
+                <h2>FROM BORING TO MAGNETIC—DEVELOP A LIFE WORTH JOINING</h2>
+                <p>He had nothing going on. Work, home, repeat. No hobbies. No goals. No interesting stories or experiences. Women sensed the emptiness immediately. <strong>Then he built an actual life—career momentum, fascinating hobbies, rich social circle—and became the man women want to be around instead of the man they avoid.</strong></p>
+                <p>Women aren't attracted to men who need them to create purpose. They're attracted to men with full, interesting lives they might be invited to join. <em>When you have genuine passions, ambitious goals, and compelling experiences, you become inherently interesting. Conversations flow naturally because you actually have things worth discussing.</em></p>
+                <p>Men who made this shift stopped chasing women and focused obsessively on building themselves. Six months later, women started chasing them. Not because they played games—because they became genuinely valuable. Interesting life attracts interesting people. Build it and they come.</p>
+                <div class="implementation-box">
+                    <h3>HOW TO MAKE THIS TRANSFORMATION</h3>
+                    <div class="implementation-content">
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Pursue career advancement aggressively. Target promotions, raises, new opportunities. Build income to $100K+ within 5 years.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Develop 2-3 genuine interests you're passionate about: martial arts, music, cooking, photography, travel—something real.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Build a social circle of 8-10 close friends. Host gatherings. Be the connector. Create value in your community.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Say yes to new experiences monthly. Travel somewhere new. Try activities outside comfort zone. Collect stories worth telling.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Set ambitious 1-year, 3-year, 5-year goals. Career, fitness, financial—be actively moving toward meaningful achievements.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Document your life tastefully on social media. Show you're living interestingly—not seeking validation, just existing powerfully.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="outcome-box">
+                    <h3>THE TRANSFORMATION RESULT</h3>
+                    <p>Conversations become effortless because he has genuine stories, passions, and goals to discuss. Women feel like they're discovering someone fascinating instead of interviewing someone desperate. She wants to be part of his life because his life is actually worth being part of. This shift turns him from needy to needed—and that's when women start pursuing.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="transformation">
+            <div class="transformation-bg">03</div>
+            <div class="transformation-content">
+                <div class="transformation-header">
+                    <div class="transformation-num"><span>03</span></div>
+                    <span class="transformation-tag">TRANSFORMATION THREE</span>
+                </div>
+                <h2>FROM DESPERATE TO SELECTIVE—ADOPT THE MENTALITY THAT YOU'RE THE PRIZE</h2>
+                <p>He chased everyone. Accepted any woman who showed interest. Tolerated disrespect because he feared being alone. Women sensed his desperation and exploited or discarded him. <strong>Then he flipped the script—became ruthlessly selective, walked away from bad behavior, and started evaluating women instead of begging them to choose him.</strong></p>
+                <p>This mental shift is the most powerful transformation. When you genuinely believe you're the prize being evaluated—not the desperate suitor hoping to be chosen—your entire energy changes. <em>You stop seeking approval. You start giving it conditionally. You walk away from anything less than enthusiastic interest and mutual respect.</em></p>
+                <p>Men who internalized this became magnetic overnight. Not because they faked confidence—because they genuinely knew their worth and refused to settle. Women sensed this immediately. His selectiveness made them work harder. His willingness to walk away made them chase. This mindset creates the ultimate power dynamic.</p>
+                <div class="implementation-box">
+                    <h3>HOW TO MAKE THIS TRANSFORMATION</h3>
+                    <div class="implementation-content">
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Define your non-negotiables clearly: consistency, respect, reciprocal effort, genuine interest. Never compromise these standards.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Walk away immediately from flaky behavior, disrespect, or low effort. No second chances for bad behavior ever.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Stop chasing any woman who isn't enthusiastically interested. If she's not pursuing you equally, move on instantly.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Evaluate women openly: Is she interesting? Impressive? Adding value to my life? Make her prove herself worthy.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Never seek validation or reassurance. Assume your value. Operate from certainty that you're the catch, not her.</p>
+                        </div>
+                        <div class="implementation-item">
+                            <div class="bullet">✓</div>
+                            <p>Talk to multiple women simultaneously. Options create abundance mentality. Scarcity mindset destroys attraction instantly.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="outcome-box">
+                    <h3>THE TRANSFORMATION RESULT</h3>
+                    <p>Women start competing for his attention instead of him begging for theirs. They text first, initiate plans, and work to impress him. His selective nature makes his approval valuable. His willingness to walk away proves he has options—which makes them afraid to lose him. This power dynamic flip transforms him from chaser to chased permanently.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Three transformations that turn invisible men into men women chase. Build a body that commands attention—get lean and muscular, bypass initial screening, open doors through undeniable physical presence. Develop a life worth joining—pursue ambitious goals, build fascinating hobbies, create rich experiences women want to be part of. Adopt the mentality that you're the prize—become ruthlessly selective, walk away from bad behavior, evaluate instead of desperately hoping to be chosen. Do all three and you become the man they pursue obsessively.</p>
+        </div>
+
+        <section class="cta-section">
+            <div class="cta-content">
+                <h2>Ready to Make Your Own Transformation?</h2>
+                <p>Check the link in my Instagram bio for my <strong>Flirt With Her 2.0</strong> course—the complete blueprint that transforms overlooked men into high-value targets women chase relentlessly.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
